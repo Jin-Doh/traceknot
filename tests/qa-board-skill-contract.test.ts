@@ -28,7 +28,7 @@ function expectCanonicalSkillPayload(content: string): void {
   expect(content).toContain("skill/bin/traceknot");
   expect(content).toContain("$HOME/.agents/skills/traceknot/bin/traceknot");
   expect(content).toMatch(/(?:^|[\s`])\.agents\/skills\/traceknot\/bin\/traceknot/);
-  expect(content).toContain("Bun 1.3.14");
+  expect(content).toContain("Bun 1.4.5");
   expect(content).toContain("traceknot self-check");
   expect(content).toContain(".agents/skills/traceknot/bin/traceknot self-check");
   expect(content).toContain("libc.so.6");

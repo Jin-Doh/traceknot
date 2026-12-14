@@ -381,10 +381,10 @@ describe("language-specific prose rules", () => {
 });
 
 describe("rewrite preservation gate", () => {
-  const original = "Install version 1.3.14 from [the guide](https://example.com/guide). You MUST run `traceknot --dry-run`.\n```sh\ntraceknot verify\n```";
+  const original = "Install version 1.4.5 from [the guide](https://example.com/guide). You MUST run `traceknot --dry-run`.\n```sh\ntraceknot verify\n```";
 
   test("passes a local rewrite that preserves protected content", () => {
-    const rewritten = "Install version 1.3.14 using [the guide](https://example.com/guide). You MUST run `traceknot --dry-run`.\n```sh\ntraceknot verify\n```";
+    const rewritten = "Install version 1.4.5 using [the guide](https://example.com/guide). You MUST run `traceknot --dry-run`.\n```sh\ntraceknot verify\n```";
     const report = verifyPreservation(original, rewritten);
     expect(report.status).toBe("PASS");
     expect(report.protectedPreserved).toBe(report.protectedTotal);

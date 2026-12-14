@@ -6,10 +6,10 @@
 set -eu
 umask 077
 DEMO=${TRACEKNOT_CODEX_DEMO:-/tmp/traceknot-demo-codex}
-BUN=$(command -v bun) || { printf '%s\n' 'codex-board-setup: Bun 1.3.14 or later is required' >&2; exit 1; }
+BUN=$(command -v bun) || { printf '%s\n' 'codex-board-setup: Bun 1.4.5 or later is required' >&2; exit 1; }
 BUN_VERSION=$("$BUN" --version)
 if ! "$BUN" -e 'const [major, minor, patch] = Bun.version.split(".").map(Number); process.exit(major > 1 || major === 1 && (minor > 3 || minor === 3 && patch >= 14) ? 0 : 1)' >/dev/null 2>&1; then
-    printf '%s\n' "codex-board-setup: Bun 1.3.14 or later is required; found $BUN_VERSION" >&2
+    printf '%s\n' "codex-board-setup: Bun 1.4.5 or later is required; found $BUN_VERSION" >&2
     exit 1
 fi
 GIT=$(command -v git) || { printf '%s\n' 'codex-board-setup: git is required' >&2; exit 1; }

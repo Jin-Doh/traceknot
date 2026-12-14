@@ -314,7 +314,7 @@ describe("README localization section contract", () => {
       expect(content).toContain("$HOME/.agents/skills/traceknot/bin/traceknot");
       expect(content).toMatch(/(?:^|[\s`])\.agents\/skills\/traceknot\/bin\/traceknot/);
       expect(content).toContain("Traceknot Board: file://.../sessions/<session-key>/index.html");
-      expect(content).toContain("Bun 1.3.14");
+      expect(content).toContain("Bun 1.4.5");
       expect(content).toContain("traceknot self-check");
       expect(content).toContain(".agents/skills/traceknot/bin/traceknot self-check");
       expect(content).toContain(".agents/skills/traceknot/bin/traceknot board update");
@@ -485,8 +485,8 @@ describe("README localization section contract", () => {
 
   test("enforces the Bun minimum-version guidance", () => {
     const reversed = localizedReadmes[0]
-      .replace("Bun 1.3.14 or later", "Bun 1.3.14 or earlier")
-      .replace("Bun 1.3.14 or later", "Bun 1.3.14 or earlier");
+      .replace("Bun 1.4.5 or later", "Bun 1.4.5 or earlier")
+      .replace("Bun 1.4.5 or later", "Bun 1.4.5 or earlier");
     expect(() => checkReadmeLifecycleContract("README.md", reversed)).toThrow("Bun minimum version boundary");
   });
   test("enforces the Node.js minimum-version guidance", () => {
@@ -495,10 +495,10 @@ describe("README localization section contract", () => {
   });
 
   test("does not accept prerequisite semantics preserved only in fenced code", () => {
-    const bunBoundary = "Bun 1.3.14 or later";
+    const bunBoundary = "Bun 1.4.5 or later";
     const reversed = localizedReadmes[0]
-      .replace(bunBoundary, "Bun 1.3.14 or earlier")
-      .replace(bunBoundary, "Bun 1.3.14 or earlier")
+      .replace(bunBoundary, "Bun 1.4.5 or earlier")
+      .replace(bunBoundary, "Bun 1.4.5 or earlier")
       .replace("<!-- readme-section:documentation -->", `\`\`\`text\n${bunBoundary}\n\`\`\`\n\n<!-- readme-section:documentation -->`);
     expect(() => checkReadmeLifecycleContract("README.md", reversed)).toThrow("Bun minimum version boundary");
   });

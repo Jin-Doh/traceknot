@@ -51,7 +51,7 @@ const REQUIRED_LIFECYCLE_LITERALS = [
   "npx skills update traceknot --yes",
   "skill/bin/traceknot",
   "$HOME/.agents/skills/traceknot/bin/traceknot",
-  "Bun 1.3.14",
+  "Bun 1.4.5",
   "macOS",
   "Linux",
   "libc.so.6",
@@ -85,9 +85,9 @@ const REQUIRED_PLATFORM_BOUNDARIES: Readonly<Record<string, string>> = {
   "README.zh.md": "Local artifact store 与 command collector 不支持原生 Windows 或 musl-only Linux",
 };
 const REQUIRED_BUN_MINIMUM_BOUNDARIES: Readonly<Record<string, string>> = {
-  "README.md": "Bun 1.3.14 or later",
-  "README.ko.md": "Bun 1.3.14 이상",
-  "README.zh.md": "Bun 1.3.14 或更高版本",
+  "README.md": "Bun 1.4.5 or later",
+  "README.ko.md": "Bun 1.4.5 이상",
+  "README.zh.md": "Bun 1.4.5 或更高版本",
 };
 const REQUIRED_NODE_MINIMUM_BOUNDARIES: Readonly<Record<string, string>> = {
   "README.md": "Node.js 22.20 or later",

@@ -2,7 +2,7 @@
 
 Traceknot's `traceknot-1.0/v1` benchmark is a deterministic conformance gate. It answers whether the versioned decision, cache, and usage-accounting contracts still behave exactly as reviewed. It does not measure elapsed time, throughput, memory, model quality, provider cache effectiveness, token reduction, or cost savings.
 
-Run the benchmark with Bun 1.3.14:
+Run the benchmark with Bun 1.4.5:
 
 ```sh
 bun run benchmark:release
