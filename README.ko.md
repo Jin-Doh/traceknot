@@ -43,7 +43,7 @@ Proof-carrying success는 네 층을 구분합니다. Observation은 사실을 �
 
 ## 빠른 시작
 
-Node.js 22.20 이상과 Bun 1.3.14 이상에서 정식 Skill bundle을 설치합니다. 생성된 CLI를 실행하려면 Bun이 필요합니다.
+Node.js 22.20 이상과 Bun 1.4.5 이상에서 정식 Skill bundle을 설치합니다. 생성된 CLI를 실행하려면 Bun이 필요합니다.
 
 <!-- shared-command:skill-install -->
 
@@ -186,7 +186,7 @@ UI content-resilience obligation에는 절대 경로 `uiResilienceOraclePath`를
 
 ### Skills CLI — 정식 설치 경로
 
-빠른 시작 명령은 `SKILL.md`, 참조 문서, 실행 파일 `skill/bin/traceknot`를 포함한 완전한 `skill/` tree를 Skills CLI로 설치합니다. 생성된 CLI에는 Bun 1.3.14 이상이 필요합니다. Codex에만 설치하려면 `--agent codex`를 추가하고, 현재 프로젝트 안에 설치하려면 `--global`을 생략합니다.
+빠른 시작 명령은 `SKILL.md`, 참조 문서, 실행 파일 `skill/bin/traceknot`를 포함한 완전한 `skill/` tree를 Skills CLI로 설치합니다. 생성된 CLI에는 Bun 1.4.5 이상이 필요합니다. Codex에만 설치하려면 `--agent codex`를 추가하고, 현재 프로젝트 안에 설치하려면 `--global`을 생략합니다.
 
 ```sh
 npx skills add Jin-Doh/traceknot --skill traceknot --global
@@ -274,7 +274,7 @@ Legacy launcher는 선택 사항이며 `npx skills add`/`npx skills update`를 �
 
 ## 개발
 
-Core 개발에는 Bun 1.3.14가 필요합니다. Lifecycle script를 실행하지 않고 검토된 dependency graph를 설치한 뒤 GitHub Actions와 같은 canonical gate를 실행합니다.
+Core 개발에는 Bun 1.4.5가 필요합니다. Lifecycle script를 실행하지 않고 검토된 dependency graph를 설치한 뒤 GitHub Actions와 같은 canonical gate를 실행합니다.
 
 <!-- shared-command:ci -->
 
@@ -285,7 +285,7 @@ bun run ci
 
 이 gate는 installer lifecycle, schema, capability record, prompt-injection 위험, 게시 산문, 결정론적 1.0 release benchmark, 테스트, strict TypeScript, whitespace를 검증합니다. 마지막에는 `bun run self-verify`가 실행되어, 재귀 호출 없이 캡처한 저장소 snapshot을 대상으로 Traceknot 자체를 통해 canonical gate를 검증합니다. 출력 report는 content cache의 cold miss와 warm hit 결과가 동일함을 증명하며, provider usage가 없을 때 token이나 cost를 0으로 꾸며내지 않고 unavailable로 보고합니다. Byte-stable quality/cache/token-accounting conformance report는 `bun run benchmark:release`로, 한국어·영어·명시적으로 매핑한 간체 중국어 게시 산문의 advisory report는 `bun run prose-quality`로 확인할 수 있습니다.
 
-배포용 CLI는 `bin/traceknot`에서 `bun run build:skill-runtime`으로 결정론적으로 생성합니다. 생성 bundle의 drift는 `bun run check:skill-runtime`으로 거부합니다. 생성 실행 파일은 `skill/bin/traceknot`이며 Bun 1.3.14 이상이 필요합니다.
+배포용 CLI는 `bin/traceknot`에서 `bun run build:skill-runtime`으로 결정론적으로 생성합니다. 생성 bundle의 drift는 `bun run check:skill-runtime`으로 거부합니다. 생성 실행 파일은 `skill/bin/traceknot`이며 Bun 1.4.5 이상이 필요합니다.
 
 보안 관련 finding에는 구체적인 예상 결과와 관찰 결과, 재현 방법, 대상 snapshot, 잔여 위험을 포함해야 합니다. 에이전트가 스스로 완료했다고 보고한 내용은 검증 증거로 취급하지 않습니다.
 

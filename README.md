@@ -43,7 +43,7 @@ Proof-carrying success keeps four layers distinct: an Observation records facts,
 
 ## Quick start
 
-Install the canonical Skill bundle with Node.js 22.20 or later and Bun 1.3.14 or later. Bun is required to run the bundled executable.
+Install the canonical Skill bundle with Node.js 22.20 or later and Bun 1.4.5 or later. Bun is required to run the bundled executable.
 
 <!-- shared-command:skill-install -->
 
@@ -186,7 +186,7 @@ JSON is the default machine-readable report. Use `--format markdown` for a human
 
 ### Skills CLI — canonical installation
 
-The Quick Start command installs the complete `skill/` tree, including `SKILL.md`, references, and executable `skill/bin/traceknot`. The generated CLI requires Bun 1.3.14 or later. Add `--agent codex` to target Codex only, or omit `--global` to install into the current project.
+The Quick Start command installs the complete `skill/` tree, including `SKILL.md`, references, and executable `skill/bin/traceknot`. The generated CLI requires Bun 1.4.5 or later. Add `--agent codex` to target Codex only, or omit `--global` to install into the current project.
 
 ```sh
 npx skills add Jin-Doh/traceknot --skill traceknot --global
@@ -274,7 +274,7 @@ The legacy launcher is optional; it never replaces `npx skills add`/`npx skills 
 
 ## Development
 
-Core development requires Bun 1.3.14. Install the reviewed dependency graph without lifecycle scripts, then run the same canonical gate used in GitHub Actions:
+Core development requires Bun 1.4.5. Install the reviewed dependency graph without lifecycle scripts, then run the same canonical gate used in GitHub Actions:
 
 <!-- shared-command:ci -->
 
@@ -285,7 +285,7 @@ bun run ci
 
 The gate validates installer lifecycle, schemas, capability records, prompt-injection risk, published prose, the deterministic 1.0 release benchmark, tests, strict TypeScript, and whitespace integrity. It finishes with `bun run self-verify`, which runs the canonical gate through Traceknot against the captured repository snapshot without recursively invoking itself. The emitted report proves cold-miss to warm-hit content-cache parity and reports unavailable provider usage without fabricating zero token or cost values. Run `bun run benchmark:release` for the byte-stable quality/cache/token-accounting conformance report, and `bun run prose-quality` for the advisory Korean, English, and explicitly mapped Simplified Chinese publication-prose report.
 
-The distributable CLI is generated deterministically from `bin/traceknot` with `bun run build:skill-runtime`; use `bun run check:skill-runtime` to reject generated-bundle drift. The generated executable is `skill/bin/traceknot` and requires Bun 1.3.14 or later.
+The distributable CLI is generated deterministically from `bin/traceknot` with `bun run build:skill-runtime`; use `bun run check:skill-runtime` to reject generated-bundle drift. The generated executable is `skill/bin/traceknot` and requires Bun 1.4.5 or later.
 
 Security-sensitive findings should include a concrete expected result, observed result, reproduction, affected snapshot, and residual risk. Do not report an agent's own completion claim as verification evidence.
 

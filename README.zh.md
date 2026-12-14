@@ -43,7 +43,7 @@ Proof-carrying success 将四个层次明确分开：Observation 记录事实，
 
 ## 快速开始
 
-使用 Node.js 22.20 或更高版本以及 Bun 1.3.14 或更高版本安装规范 Skill bundle。运行生成的 CLI 必须使用 Bun。
+使用 Node.js 22.20 或更高版本以及 Bun 1.4.5 或更高版本安装规范 Skill bundle。运行生成的 CLI 必须使用 Bun。
 
 <!-- shared-command:skill-install -->
 
@@ -183,7 +183,7 @@ visual-composition obligation 必须提供绝对路径的 `visualCompositionOrac
 
 ### Skills CLI — 规范安装路径
 
-快速开始命令会通过 Skills CLI 安装完整的 `skill/` tree，包括 `SKILL.md`、参考资料和可执行文件 `skill/bin/traceknot`。生成的 CLI 需要 Bun 1.3.14 或更高版本。只为 Codex 安装时添加 `--agent codex`；只在当前项目中安装时省略 `--global`。
+快速开始命令会通过 Skills CLI 安装完整的 `skill/` tree，包括 `SKILL.md`、参考资料和可执行文件 `skill/bin/traceknot`。生成的 CLI 需要 Bun 1.4.5 或更高版本。只为 Codex 安装时添加 `--agent codex`；只在当前项目中安装时省略 `--global`。
 
 ```sh
 npx skills add Jin-Doh/traceknot --skill traceknot --global
@@ -271,7 +271,7 @@ Legacy launcher 是可选项，不能替代 `npx skills add`/`npx skills update`
 
 ## 开发
 
-核心开发需要 Bun 1.3.14。请在不执行 lifecycle script 的情况下安装经过审查的 dependency graph，然后运行与 GitHub Actions 相同的 canonical gate：
+核心开发需要 Bun 1.4.5。请在不执行 lifecycle script 的情况下安装经过审查的 dependency graph，然后运行与 GitHub Actions 相同的 canonical gate：
 
 <!-- shared-command:ci -->
 
@@ -282,7 +282,7 @@ bun run ci
 
 该 gate 会验证 installer lifecycle、schema、capability record、prompt-injection 风险、发布文案、确定性的 1.0 release benchmark、测试、strict TypeScript 和 whitespace 完整性。最后，`bun run self-verify` 会通过 Traceknot 针对捕获的 repository snapshot 运行 canonical gate，同时避免递归调用自身。输出 report 会证明 content cache 从 cold miss 到 warm hit 的结果一致；当 provider usage 不可用时，它会报告 unavailable，而不会伪造为零 token 或零 cost。`bun run benchmark:release` 会生成 byte-stable 的 quality/cache/token-accounting conformance report；`bun run prose-quality` 会为韩文、英文以及显式映射的简体中文发布文案生成 advisory report。
 
-分发 CLI 由 `bin/traceknot` 通过 `bun run build:skill-runtime` 确定性生成。`bun run check:skill-runtime` 会拒绝生成 bundle 的 drift。生成的可执行文件是 `skill/bin/traceknot`，需要 Bun 1.3.14 或更高版本。
+分发 CLI 由 `bin/traceknot` 通过 `bun run build:skill-runtime` 确定性生成。`bun run check:skill-runtime` 会拒绝生成 bundle 的 drift。生成的可执行文件是 `skill/bin/traceknot`，需要 Bun 1.4.5 或更高版本。
 
 安全相关 finding 应包含明确的预期结果、观察结果、复现方法、目标 snapshot 和剩余风险。智能体自己的完成声明不能作为验证证据。
 
