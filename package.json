@@ -30,8 +30,8 @@
     "tar": "8.1.8"
   },
   "devDependencies": {
-    "@babel/parser": "8.1.5",
-    "@types/bun": "1.4.5",
+    "@babel/parser": "8.1.9",
+    "@types/bun": "1.5.0",
     "ajv": "8.20.0",
     "ajv-cli": "5.0.0",
     "entities": "9.0.0",
@@ -42,8 +42,8 @@
     "remark-gfm": "4.0.1",
     "remark-parse": "11.0.0",
     "remark-rehype": "11.1.2",
-    "skills": "1.10.1",
-    "typescript": "7.0.2",
+    "skills": "1.12.1",
+    "typescript": "7.1.2",
     "unified": "11.0.5",
     "unist-util-visit": "5.2.0",
     "zhlint": "0.8.2"
